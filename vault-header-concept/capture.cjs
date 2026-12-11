@@ -30,7 +30,7 @@ fs.writeFileSync(path.join(dir, 'index.html'), html);
       await page.screenshot({ path: path.join(outDir, `t${String(t).padStart(5, '0')}.png`) });
     }
   } else {
-    const out = path.join(dir, 'vault-header-concept.mp4');
+    const out = path.join(dir, 'vault-header-rings-v2.mp4');
     const dur = await page.evaluate(() => window.__dur);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
